@@ -1,117 +1,176 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CV Finance - Interactif</title>
+    <title>Interactive Finance Resume</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Fonts: Inter & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#060B14',
+                            900: '#0B1322',
+                            800: '#131F36',
+                            700: '#1E2F4D',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <canvas id="candlestickCanvas"></canvas>
-    
-    <div class="cv-container">
-        <!-- Header / Contacts -->
-        <header class="cv-header">
-            <div class="identity">
-                <h1>Alexandre Martin</h1>
-                <p class="subtitle">Analyste Financier / M&A</p>
+<body class="bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 min-h-screen relative selection:bg-emerald-500 selection:text-white">
+
+    <!-- ANIMATED BACKGROUND: JAPANESE CANDLESTICKS -->
+    <canvas id="candlestick-bg" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-55 dark:opacity-45"></canvas>
+
+    <!-- TOP BAR (Status & Theme Toggle) -->
+    <header class="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 pt-5 flex items-center justify-between">
+        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/80 dark:bg-navy-900/80 border border-slate-200/80 dark:border-navy-700/80 backdrop-blur-md text-xs font-mono text-slate-600 dark:text-slate-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span id="status-badge"></span>
+        </div>
+
+        <button onclick="toggleTheme()" class="p-2.5 rounded-xl bg-white/80 dark:bg-navy-900/80 border border-slate-200/80 dark:border-navy-700/80 backdrop-blur-md text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition cursor-pointer shadow-sm" title="Toggle light/dark mode">
+            <i id="theme-icon" class="ph ph-sun text-lg"></i>
+        </button>
+    </header>
+
+    <!-- MAIN RESUME CONTAINER -->
+    <main class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
+
+        <!-- 1. HEADER & DIRECT CONTACT LINKS -->
+        <section class="cv-card rounded-2xl bg-white/85 dark:bg-navy-900/85 border border-slate-200/90 dark:border-navy-700/80 p-6 sm:p-8 shadow-sm">
+            <div class="flex flex-col md:flex-row md:items-start justify-between gap-6">
+                <div class="space-y-2.5">
+                    <h1 id="cv-name" class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white"></h1>
+                    <p id="cv-title" class="text-lg sm:text-xl font-semibold text-emerald-600 dark:text-emerald-400"></p>
+                    <p id="cv-summary" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed pt-1"></p>
+                </div>
+
+                <!-- Direct Clickable Contacts (Mailto & Tel) -->
+                <div class="flex flex-col space-y-2.5 shrink-0 text-sm">
+                    <a id="header-email-link" href="#" class="inline-flex items-center space-x-2.5 px-3.5 py-2 rounded-xl bg-slate-100/90 dark:bg-navy-800/90 hover:bg-emerald-500/10 hover:text-emerald-600 dark:hover:text-emerald-400 border border-slate-200/70 dark:border-navy-700 transition font-medium">
+                        <i class="ph ph-envelope-simple text-lg text-emerald-600 dark:text-emerald-400"></i>
+                        <span id="header-email-text"></span>
+                    </a>
+
+                    <a id="header-phone-link" href="#" class="inline-flex items-center space-x-2.5 px-3.5 py-2 rounded-xl bg-slate-100/90 dark:bg-navy-800/90 hover:bg-emerald-500/10 hover:text-emerald-600 dark:hover:text-emerald-400 border border-slate-200/70 dark:border-navy-700 transition font-medium">
+                        <i class="ph ph-phone-call text-lg text-emerald-600 dark:text-emerald-400"></i>
+                        <span id="header-phone-text"></span>
+                    </a>
+
+                    <div class="inline-flex items-center space-x-2.5 px-3.5 py-1.5 text-slate-500 dark:text-slate-400 text-xs font-mono">
+                        <i class="ph ph-map-pin text-base"></i>
+                        <span id="header-location"></span>
+                    </div>
+                </div>
             </div>
-            <div class="contacts">
-                <a href="mailto:alexandre.martin@finance.com" class="contact-btn">
-                    📧 alexandre.martin@finance.com
+        </section>
+
+        <!-- INTERACTIVITY HINT -->
+        <div class="flex items-center justify-between px-1 text-xs font-mono text-slate-500 dark:text-slate-400">
+            <span class="flex items-center space-x-1.5">
+                <i class="ph ph-cursor-click text-emerald-500 text-sm"></i>
+                <span>Click on each section to reveal details and key achievements</span>
+            </span>
+            <button onclick="toggleAllDrawers()" id="toggle-all-btn" class="text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer">
+                Expand all
+            </button>
+        </div>
+
+        <!-- 2. PROFESSIONAL EXPERIENCE (EXPANDABLE DRAWERS) -->
+        <section class="space-y-3">
+            <div class="flex items-center space-x-2 px-1">
+                <i class="ph-fill ph-briefcase text-emerald-600 dark:text-emerald-400 text-lg"></i>
+                <h2 class="text-sm font-mono font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">
+                    Professional Experience
+                </h2>
+            </div>
+            <div id="experiences-list" class="space-y-3"></div>
+        </section>
+
+        <!-- 3. ACADEMIC EDUCATION (EXPANDABLE DRAWERS) -->
+        <section class="space-y-3">
+            <div class="flex items-center space-x-2 px-1">
+                <i class="ph-fill ph-graduation-cap text-emerald-600 dark:text-emerald-400 text-lg"></i>
+                <h2 class="text-sm font-mono font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">
+                    Academic Education
+                </h2>
+            </div>
+            <div id="education-list" class="space-y-3"></div>
+        </section>
+
+        <!-- 4. TECHNICAL SKILLS & LANGUAGES (EXPANDABLE DRAWERS) -->
+        <section class="space-y-3">
+            <div class="flex items-center space-x-2 px-1">
+                <i class="ph-fill ph-sliders-horizontal text-emerald-600 dark:text-emerald-400 text-lg"></i>
+                <h2 class="text-sm font-mono font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">
+                    Technical Skills & Languages
+                </h2>
+            </div>
+            <div id="skills-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- 5. FOOTER ACTIONS: DOWNLOAD PDF & SEND EMAIL -->
+        <section class="cv-card rounded-2xl bg-white/90 dark:bg-navy-900/90 border border-slate-200 dark:border-navy-700 p-6 sm:p-8 shadow-sm space-y-6">
+            <div class="text-center max-w-lg mx-auto space-y-1.5">
+                <h2 id="footer-cta-title" class="text-xl font-bold text-slate-900 dark:text-white"></h2>
+                <p id="footer-cta-subtitle" class="text-sm text-slate-500 dark:text-slate-400"></p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a id="footer-pdf-btn" href="#" download class="w-full sm:w-auto inline-flex items-center justify-center space-x-2.5 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-md shadow-emerald-600/20 transition">
+                    <i class="ph ph-file-pdf text-xl"></i>
+                    <span id="footer-pdf-text"></span>
                 </a>
-                <a href="tel:+33612345678" class="contact-btn">
-                    📞 +33 6 12 34 56 78
+
+                <a id="footer-email-btn" href="#" class="w-full sm:w-auto inline-flex items-center justify-center space-x-2.5 px-6 py-3.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-navy-950 font-semibold text-sm hover:opacity-90 transition shadow-sm">
+                    <i class="ph ph-paper-plane-tilt text-xl"></i>
+                    <span id="footer-email-text"></span>
                 </a>
             </div>
-        </header>
+        </section>
 
-        <!-- Section Expériences -->
-        <section class="cv-section">
-            <h2>Expériences Professionnelles</h2>
-            
-            <div class="accordion-item">
-                <button class="accordion-header">
-                    <span>Stage Analyste M&A - Rothschild & Co (Paris)</span>
-                    <span class="arrow">▼</span>
-                </button>
-                <div class="accordion-content">
-                    <p><strong>Période :</strong> Janv. 2025 - Juin 2025</p>
-                    <ul>
-                        <li>Modélisation financière (LBO, DCF) sur 4 mandats de cession d'un montant total de 450M€.</li>
-                        <li>Rédaction de Information Memorandums (IM) et présentations investisseurs (Teasers).</li>
-                        <li>Analyse sectorielle (Tech & Fintech) et due diligence financière.</li>
-                    </ul>
+        <!-- 6. PERSONAL PROJECT RECOMMENDATION -->
+        <section class="cv-card rounded-2xl bg-gradient-to-r from-emerald-950/90 via-navy-900/95 to-navy-900/95 border border-emerald-500/30 p-6 sm:p-7 text-white shadow-md">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+                <div class="space-y-1.5">
+                    <div class="inline-flex items-center space-x-1.5 text-xs font-mono uppercase tracking-wider text-emerald-400 font-semibold">
+                        <i class="ph-fill ph-sparkle"></i>
+                        <span id="project-badge"></span>
+                    </div>
+                    <h3 id="project-title" class="text-lg font-bold text-white"></h3>
+                    <p id="project-description" class="text-sm text-slate-300 max-w-xl"></p>
                 </div>
-            </div>
 
-            <div class="accordion-item">
-                <button class="accordion-header">
-                    <span>Assistant Contrôleur de Gestion - BNP Paribas</span>
-                    <span class="arrow">▼</span>
-                </button>
-                <div class="accordion-content">
-                    <p><strong>Période :</strong> Juil. 2024 - Déc. 2024</p>
-                    <ul>
-                        <li>Suivi budgétaire mensuel et analyse des écarts (P&L) pour la division Retail Banking.</li>
-                        <li>Automatisation des reportings sous Excel/VBA, gain de temps estimé à 15% par semaine.</li>
-                    </ul>
-                </div>
+                <a id="project-link" href="#" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center space-x-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-bold text-sm transition shadow-sm">
+                    <span id="project-btn-text"></span>
+                    <i class="ph-bold ph-arrow-up-right text-base"></i>
+                </a>
             </div>
         </section>
 
-        <!-- Section Formations -->
-        <section class="cv-section">
-            <h2>Formation</h2>
-            
-            <div class="accordion-item">
-                <button class="accordion-header">
-                    <span>Master en Finance - Université Paris Dauphine</span>
-                    <span class="arrow">▼</span>
-                </button>
-                <div class="accordion-content">
-                    <p><strong>Période :</strong> 2023 - 2026</p>
-                    <p>Spécialisation : Marchés Financiers & Corporate Finance. Mention Bien.</p>
-                </div>
-            </div>
-        </section>
+    </main>
 
-        <!-- Section Compétences -->
-        <section class="cv-section">
-            <h2>Compétences & Outils</h2>
-            
-            <div class="accordion-item">
-                <button class="accordion-header">
-                    <span>Modélisation & Analyse Financière</span>
-                    <span class="arrow">▼</span>
-                </button>
-                <div class="accordion-content">
-                    <p>DCF, LBO, M&A, Valorisation d'actifs, Analyse de bilans et P&L.</p>
-                </div>
-            </div>
+    <footer id="bottom-signature" class="relative z-10 py-6 text-center text-xs font-mono text-slate-400 dark:text-slate-500"></footer>
 
-            <div class="accordion-item">
-                <button class="accordion-header">
-                    <span>Outils & Langages</span>
-                    <span class="arrow">▼</span>
-                </button>
-                <div class="accordion-content">
-                    <p>Bloomberg Terminal, FactSet, Excel Avancé (VBA, Macros), Python (Pandas, NumPy).</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Actions de fin -->
-        <footer class="cv-footer">
-            <a href="./CV_Finance.pdf" download class="btn-action primary-btn">
-                📥 Télécharger le CV (PDF)
-            </a>
-            <a href="https://ton-projet-personnel.com" target="_blank" class="btn-action secondary-btn">
-                🚀 Voir mon projet personnel
-            </a>
-        </footer>
-    </div>
-
+    <script src="data.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
