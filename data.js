@@ -100,16 +100,19 @@ const CV_DATA = {
   // 5. Footer Actions & Personal Project Link
   footer: {
     ctaTitle: "Interested in my profile?",
-    ctaSubtitle: "Download the classic PDF version for your files or reach out to me directly via email.",
-    pdfPath: "CV_PENOTY_Nicolas_Stage_Finance_2027_France.pdf",
-    pdfDownloadName: "Resume_Alexandre_Laurent_Finance.pdf",
-    pdfButtonText: "Download Resume (PDF)",
+    ctaSubtitle: "Download my resume in French or English, or reach out to me directly via email.",
+    pdfPathFR: "CV_PENOTY_Nicolas_Stage_Finance_2027_France.pdf",
+    pdfDownloadNameFR: "CV_PENOTY_Nicolas_Stage_Finance_2027_France.pdf",
+    pdfButtonTextFR: "Télécharger CV (FR)",
+    pdfPathEN: "CV_PENOTY_Nicolas_Stage_Finance_2027_English.pdf",
+    pdfDownloadNameEN: "Resume_PENOTY_Nicolas_Stage_Finance_2027_English.pdf",
+    pdfButtonTextEN: "Download Resume (EN)",
     emailButtonSubject: "Getting in touch - Finance Profile",
     emailButtonText: "Send me an email",
     projectBadge: "Go Further • Personal Project",
     projectTitle: "Explore NP Finance Project",
     projectDescription: "Personal initiatives in financial analysis, portfolio management, and Python quantitative development.",
-    projectUrl: "https://n1ghtway.github.io/NP-Finance-Project-/",
+    projectUrl: "https://n1ghtway.github.io/NP-FinanceProject",
     projectButtonText: "Visit Project Website"
   }
 };

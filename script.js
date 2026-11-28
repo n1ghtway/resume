@@ -122,10 +122,17 @@ function renderResume() {
     document.getElementById('footer-cta-title').textContent = footer.ctaTitle;
     document.getElementById('footer-cta-subtitle').textContent = footer.ctaSubtitle;
 
-    const pdfBtn = document.getElementById('footer-pdf-btn');
-    pdfBtn.href = footer.pdfPath;
-    pdfBtn.setAttribute('download', footer.pdfDownloadName);
-    document.getElementById('footer-pdf-text').textContent = footer.pdfButtonText;
+    // Bouton PDF Français
+    const pdfFrBtn = document.getElementById('footer-pdf-fr-btn');
+    pdfFrBtn.href = footer.pdfPathFR;
+    pdfFrBtn.setAttribute('download', footer.pdfDownloadNameFR);
+    document.getElementById('footer-pdf-fr-text').textContent = footer.pdfButtonTextFR;
+
+    // Bouton PDF Anglais
+    const pdfEnBtn = document.getElementById('footer-pdf-en-btn');
+    pdfEnBtn.href = footer.pdfPathEN;
+    pdfEnBtn.setAttribute('download', footer.pdfDownloadNameEN);
+    document.getElementById('footer-pdf-en-text').textContent = footer.pdfButtonTextEN;
 
     const encodedFooterSubject = encodeURIComponent(footer.emailButtonSubject);
     const footerEmailBtn = document.getElementById('footer-email-btn');
