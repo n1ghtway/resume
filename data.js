@@ -3,8 +3,8 @@ const CV_DATA = {
   header: {
     statusBadge: "AVAILABLE • CORPORATE FINANCE / M&A / FP&A",
     name: "Nicolas PENOTY",
-    title: "Financial Analyst — Corporate Finance & M&A",
-    summary: "I am a third-year Global BBA student at NEOMA Business School with international experience in South Korea and initial exposure to operational finance and accounting (Sage 1000). Highly detail-oriented and proficient in data analysis tools (Excel, SQL, Python), I am seeking a 2- to 4-month internship, beginning April 14, 2027, where I can effectively contribute to your financial analysis, management, or controlling operations.",
+    title: "Financial Analyst",
+    summary: "I am a third-year Global BBA student at NEOMA Business School with international experience in South Korea and initial exposure to operational finance and accounting (Sage 1000). Highly detail-oriented and proficient in data analysis tools (Excel, SQL, Python), I am seeking a 2 to 4-month internship, beginning April 14, 2027, where I can effectively contribute to your financial analysis, management, or controlling operations.",
     email: "nicolas.penoty.24@neoma-bs.com",
     emailSubject: "Finance Opportunity - Getting in touch",
     phoneRaw: "+33 7 83 75 46 86",
