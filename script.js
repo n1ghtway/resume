@@ -1,43 +1,103 @@
-function preparerMail() {
-    const prenom = document.getElementById('prenom').value.trim();
-    const entreprise = document.getElementById('entreprise').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const inclureProjet = document.getElementById('inclureProjet').checked;
+// Gestion des accordéons
+document.querySelectorAll('.accordion-header').forEach(header => {
+    header.addEventListener('click', () => {
+        const item = header.parentElement;
+        const isActive = item.classList.contains('active');
+        
+        // Fermer les autres sections
+        document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('active'));
+        
+        if (!isActive) {
+            item.classList.add('active');
+        }
+    });
+});
 
-    if (!entreprise || !email) {
-        alert("Merci de renseigner au moins l'entreprise et l'e-mail !");
-        return;
+// Animation de l'arrière-plan : Graphique en chandeliers japonais lents
+const canvas = document.getElementById('candlestickCanvas');
+const ctx = canvas.getContext('2d');
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+let candles = [];
+const candleWidth = 14;
+const candleSpacing = 22;
+let currentX = 0;
+let lastClose = canvas.height / 2;
+
+function initCandles() {
+    candles = [];
+    currentX = 20;
+    let numCandles = Math.floor(canvas.width / candleSpacing) + 5;
+    
+    for (let i = 0; i < numCandles; i++) {
+        let open = lastClose;
+        let change = (Math.random() - 0.48) * 35;
+        let close = open + change;
+        let high = Math.max(open, close) + Math.random() * 15;
+        let low = Math.min(open, close) - Math.random() * 15;
+        
+        candles.push({ x: currentX, open, close, high, low });
+        lastClose = close;
+        currentX += candleSpacing;
+    }
+}
+initCandles();
+
+let frameCounter = 0;
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    
+    frameCounter++;
+    // Ralentir le défilement (ajuster le nombre de frames)
+    if (frameCounter > 3) {
+        frameCounter = 0;
+        candles.forEach(c => c.x -= 0.5);
+        
+        // Recycler les bougies hors champ à gauche pour en recréer à droite
+        if (candles[0].x < -50) {
+            candles.shift();
+            let last = candles[candles.length - 1];
+            let open = last.close;
+            let change = (Math.random() - 0.48) * 35;
+            let close = open + change;
+            let high = Math.max(open, close) + Math.random() * 15;
+            let low = Math.min(open, close) - Math.random() * 15;
+            
+            candles.push({
+                x: last.x + candleSpacing,
+                open, close, high, low
+            });
+        }
     }
 
-    // --- TES INFOS PERSONNELLES À COMPLÉTER ---
-    const tonNom = "Nicolas PENOTY";
-    const tonProgramme = "Étudiant en 3ème année de Global BBA (Spécialisation Finance) - NEOMA BS";
-    const tonTelephone = "07.83.75.46.86";
-    
-    const descriptionProjet = "Un projet perso d'outil d'analyse financière automatisé avec dashboard interactif, que je serais ravi de vous présenter si le sujet vous intéresse.";
-    // ------------------------------------------
+    // Dessiner chaque bougie (vert = hausse, rouge = baisse)
+    candles.forEach(c => {
+        const isGreen = c.close >= c.open;
+        const color = isGreen ? '#238636' : '#da3633';
+        
+        // Mèche
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(c.x + candleWidth / 2, c.low);
+        ctx.lineTo(c.x + candleWidth / 2, c.high);
+        ctx.stroke();
 
-    const lienCV = "https://drive.google.com/file/d/1ogtwu_jfZFcSWJsPona2abw6tL6q2Ljp/view?usp=drive_link";
-    const lienProjet = "https://n1ghtway.github.io/NP-Finance-Project-/";
+        // Corps
+        ctx.fillStyle = color;
+        const topY = Math.min(c.open, c.close);
+        const height = Math.max(Math.abs(c.close - c.open), 2);
+        ctx.fillRect(c.x, topY, candleWidth, height);
+    });
 
-    const salutation = prenom ? `Bonjour ${prenom},` : `Bonjour,`;
-    
-    const paragrapheProjet = inclureProjet 
-        ? `Comme évoqué lors de notre échange, je vous partage également ${descriptionProjet} : ${lienProjet} (je serais ravi d'avoir votre retour !)\n\n` 
-        : "";
-
-    const objet = `Suite à notre échange - Forum NEOMA Reims - ${tonNom}`;
-    
-    const message = `${salutation}\n\n` +
-                    `Ce fut un plaisir d'échanger avec vous aujourd'hui lors du forum de recrutement à NEOMA Business School (Reims) au sujet des opportunités chez ${entreprise}.\n\n` +
-                    `Comme convenu, vous trouverez mon CV directement consultable via ce lien : ${lienCV} (ainsi qu'en pièce jointe).\n\n` +
-                    `${paragrapheProjet}` +
-                    `Je reste à votre entière disposition pour poursuivre notre discussion.\n\n` +
-                    `Bien cordialement,\n` +
-                    `${tonNom}\n` +
-                    `${tonProgramme}\n` +
-                    `${tonTelephone}`;
-
-    const mailtoLink = `mailto:${email}?subject=${encodeURIComponent(objet)}&body=${encodeURIComponent(message)}`;
-    window.location.href = mailtoLink;
+    requestAnimationFrame(animate);
 }
+
+animate();
