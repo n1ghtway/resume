@@ -3,7 +3,7 @@ const CV_DATA = {
     "header": {
       "statusBadge": "AVAILABLE • CORPORATE FINANCE / M&A / FP&A",
       "name": "Nicolas PENOTY",
-      "title": "Financial Analyst",
+      "title": "Seeking for an internship in finance",
       "summary": "I am a third-year Global BBA student at NEOMA Business School with international experience in South Korea and initial exposure to operational finance and accounting (Sage 1000). Highly detail-oriented and proficient in data analysis tools (Excel, SQL, Python), I am seeking a 2 to 4-month internship, beginning April 14, 2027, where I can effectively contribute to your financial analysis, management, or controlling operations.",
       "email": "nicolas.penoty.24@neoma-bs.com",
       "emailSubject": "Finance Opportunity - Getting in touch",
@@ -152,7 +152,7 @@ const CV_DATA = {
     "header": {
       "statusBadge": "DISPONIBLE • FINANCE D'ENTREPRISE / M&A / FP&A",
       "name": "Nicolas PENOTY",
-      "title": "Analyste Financier",
+      "title": "Seeking for an internship in finance",
       "summary": "Je suis étudiant en troisième année du Global BBA à NEOMA Business School, doté d'une expérience internationale en Corée du Sud et d'une première exposition à la finance opérationnelle et à la comptabilité (Sage 1000). Rigoureux et maîtrisant les outils d'analyse de données (Excel, SQL, Python), je recherche un stage de 2 à 4 mois débutant le 14 avril 2027, afin de contribuer efficacement à vos opérations d'analyse financière, de gestion ou de contrôle de gestion.",
       "email": "nicolas.penoty.24@neoma-bs.com",
       "emailSubject": "Finance Opportunity - Getting in touch",
