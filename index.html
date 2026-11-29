@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" class="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -46,9 +46,24 @@
             <span id="status-badge"></span>
         </div>
 
-        <button onclick="toggleTheme()" class="p-2.5 rounded-xl bg-white/80 dark:bg-navy-900/80 border border-slate-200/80 dark:border-navy-700/80 backdrop-blur-md text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition cursor-pointer shadow-sm" title="Toggle light/dark mode">
-            <i id="theme-icon" class="ph ph-sun text-lg"></i>
-        </button>
+        <div class="flex items-center gap-2">
+            <!-- Language Toggle -->
+            <button
+                onclick="toggleLanguage()"
+                id="language-btn"
+                class="px-3.5 py-2.5 rounded-xl bg-white/80 dark:bg-navy-900/80 border border-slate-200/80 dark:border-navy-700/80 backdrop-blur-md text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition cursor-pointer shadow-sm text-sm font-bold"
+                title="Change language">
+                FR
+            </button>
+
+            <!-- Theme Toggle -->
+            <button
+                onclick="toggleTheme()"
+                class="p-2.5 rounded-xl bg-white/80 dark:bg-navy-900/80 border border-slate-200/80 dark:border-navy-700/80 backdrop-blur-md text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition cursor-pointer shadow-sm"
+                title="Toggle light/dark mode">
+                <i id="theme-icon" class="ph ph-sun text-lg"></i>
+            </button>
+        </div>
     </header>
 
     <!-- MAIN RESUME CONTAINER -->
@@ -87,7 +102,7 @@
         <div class="flex items-center justify-between px-1 text-xs font-mono text-slate-500 dark:text-slate-400">
             <span class="flex items-center space-x-1.5">
                 <i class="ph ph-cursor-click text-emerald-500 text-sm"></i>
-                <span>Click on each section to reveal details and key achievements</span>
+                <span id="ui-click-hint">Click on each section to reveal details and key achievements</span>
             </span>
             <button onclick="toggleAllDrawers()" id="toggle-all-btn" class="text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer">
                 Expand all
@@ -98,7 +113,7 @@
         <section class="space-y-3">
             <div class="flex items-center space-x-2 px-1">
                 <i class="ph-fill ph-briefcase text-emerald-600 dark:text-emerald-400 text-lg"></i>
-                <h2 class="text-sm font-mono font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">
+                <h2 id="ui-exp-title" class="text-sm font-mono font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">
                     Professional Experience
                 </h2>
             </div>
@@ -109,7 +124,7 @@
         <section class="space-y-3">
             <div class="flex items-center space-x-2 px-1">
                 <i class="ph-fill ph-graduation-cap text-emerald-600 dark:text-emerald-400 text-lg"></i>
-                <h2 class="text-sm font-mono font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">
+                <h2 id="ui-edu-title" class="text-sm font-mono font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">
                     Academic Education
                 </h2>
             </div>
@@ -120,7 +135,7 @@
         <section class="space-y-3">
             <div class="flex items-center space-x-2 px-1">
                 <i class="ph-fill ph-sliders-horizontal text-emerald-600 dark:text-emerald-400 text-lg"></i>
-                <h2 class="text-sm font-mono font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">
+                <h2 id="ui-skills-title" class="text-sm font-mono font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">
                     Technical Skills & Languages
                 </h2>
             </div>
@@ -178,7 +193,7 @@
 
     <footer id="bottom-signature" class="relative z-10 py-6 text-center text-xs font-mono text-slate-400 dark:text-slate-500"></footer>
 
-    <script src="data.js"></script>
+    <script src="data_bilingual.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

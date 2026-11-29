@@ -1,11 +1,31 @@
-// --- 0. RENDER DATA FROM data.js ---
-function renderResume() {
-    const { header, experiences, education, skills, footer } = CV_DATA;
+// --- 0. LANGUAGE SETUP & RENDER DATA ---
+let currentLanguage = 'en';
+let allExpanded = false; // Déclarée ici pour éviter l'erreur
+
+function renderResume(language = currentLanguage) {
+   
+    const languageData = CV_DATA[language];
+
+    const {
+        header,
+        experiences,
+        education,
+        skills,
+        footer,
+        ui
+    } = languageData;
+
+    // Traduction des libellés statiques de l'UI
+    document.getElementById('ui-click-hint').textContent = ui.clickHint;
+    document.getElementById('ui-exp-title').textContent = ui.expTitle;
+    document.getElementById('ui-edu-title').textContent = ui.eduTitle;
+    document.getElementById('ui-skills-title').textContent = ui.skillsTitle;
+
+    const toggleBtn = document.getElementById('toggle-all-btn');
+    toggleBtn.textContent = allExpanded ? ui.collapseBtn : ui.expandBtn;
 
     // Document title & Top bar
     document.title = `${header.name} | Interactive Finance Resume`;
-    document.getElementById('status-badge').textContent = header.statusBadge;
-    document.getElementById('bottom-signature').textContent = `${header.name} • Interactive Resume`;
 
     // Header & Contacts
     document.getElementById('cv-name').textContent = header.name;
@@ -42,7 +62,7 @@ function renderResume() {
                     </div>
                 </div>
             </button>
-            <div id="drawer-${exp.id}" class="drawer-content">
+            <div id="drawer-${exp.id}" class="drawer-content ${allExpanded ? 'open' : ''}">
                 <div class="drawer-inner">
                     <div class="px-5 sm:px-6 pb-6 pt-2 border-t border-slate-100 dark:border-navy-800/80 space-y-3 text-sm text-slate-600 dark:text-slate-300">
                         <p class="sm:hidden font-mono text-xs text-slate-400">${exp.period}</p>
@@ -76,7 +96,7 @@ function renderResume() {
                     </div>
                 </div>
             </button>
-            <div id="drawer-${edu.id}" class="drawer-content">
+            <div id="drawer-${edu.id}" class="drawer-content ${allExpanded ? 'open' : ''}">
                 <div class="drawer-inner">
                     <div class="px-5 sm:px-6 pb-6 pt-2 border-t border-slate-100 dark:border-navy-800/80 text-sm text-slate-600 dark:text-slate-300 space-y-2">
                         <p class="sm:hidden font-mono text-xs text-slate-400">${edu.period}</p>
@@ -106,7 +126,7 @@ function renderResume() {
                     <i id="icon-${skill.id}" class="ph ph-caret-down chevron-icon"></i>
                 </div>
             </button>
-            <div id="drawer-${skill.id}" class="drawer-content">
+            <div id="drawer-${skill.id}" class="drawer-content ${allExpanded ? 'open' : ''}">
                 <div class="drawer-inner">
                     <div class="px-5 pb-5 pt-2 border-t border-slate-100 dark:border-navy-800/80 space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
                         <div class="flex flex-wrap gap-1.5">
@@ -122,13 +142,11 @@ function renderResume() {
     document.getElementById('footer-cta-title').textContent = footer.ctaTitle;
     document.getElementById('footer-cta-subtitle').textContent = footer.ctaSubtitle;
 
-    // Bouton PDF Français
     const pdfFrBtn = document.getElementById('footer-pdf-fr-btn');
     pdfFrBtn.href = footer.pdfPathFR;
     pdfFrBtn.setAttribute('download', footer.pdfDownloadNameFR);
     document.getElementById('footer-pdf-fr-text').textContent = footer.pdfButtonTextFR;
 
-    // Bouton PDF Anglais
     const pdfEnBtn = document.getElementById('footer-pdf-en-btn');
     pdfEnBtn.href = footer.pdfPathEN;
     pdfEnBtn.setAttribute('download', footer.pdfDownloadNameEN);
@@ -149,7 +167,6 @@ function renderResume() {
 renderResume();
 
 // --- 1. INTERACTIVE DRAWERS (ACCORDIONS) ---
-let allExpanded = false;
 
 function toggleDrawer(id) {
     const drawer = document.getElementById(`drawer-${id}`);
@@ -163,6 +180,7 @@ function toggleAllDrawers() {
     const drawers = document.querySelectorAll('.drawer-content');
     const icons = document.querySelectorAll('.chevron-icon');
     const btn = document.getElementById('toggle-all-btn');
+    const ui = CV_DATA[currentLanguage].ui;
 
     drawers.forEach(d => {
         if (allExpanded) d.classList.add('open');
@@ -174,7 +192,7 @@ function toggleAllDrawers() {
         else i.classList.remove('rotated');
     });
 
-    btn.textContent = allExpanded ? 'Collapse all' : 'Expand all';
+    btn.textContent = allExpanded ? ui.collapseBtn : ui.expandBtn;
 }
 
 // --- 2. LIGHT / DARK THEME TOGGLE ---
@@ -201,7 +219,6 @@ const candleBodyWidth = 11;
 let trend = 0.08;
 let lastTickTime = 0;
 
-// Slow & calm pacing parameters
 const tickInterval = 110;
 const ticksPerCandle = 18;
 let currentCandleTicks = 0;
@@ -272,6 +289,17 @@ function updateMarket() {
     }
 }
 
+function toggleLanguage() {
+    currentLanguage = currentLanguage === 'en' ? 'fr' : 'en';
+
+    document.documentElement.lang = currentLanguage;
+
+    document.getElementById('language-btn').textContent =
+        currentLanguage === 'en' ? 'FR' : 'EN';
+
+    renderResume(currentLanguage);
+}
+
 function drawCandlesticks(timestamp) {
     if (!lastTickTime) lastTickTime = timestamp;
 
@@ -283,7 +311,6 @@ function drawCandlesticks(timestamp) {
     ctx.clearRect(0, 0, width, height);
     const isDark = document.documentElement.classList.contains('dark');
 
-    // 1. Subtle trading terminal grid
     ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.035)' : 'rgba(15, 23, 42, 0.045)';
     ctx.lineWidth = 1;
     const gridSize = 80;
@@ -300,7 +327,6 @@ function drawCandlesticks(timestamp) {
         ctx.stroke();
     }
 
-    // Auto-scale min/max visible bounds
     let minPrice = Infinity;
     let maxPrice = -Infinity;
     for (const c of candles) {
@@ -315,7 +341,6 @@ function drawCandlesticks(timestamp) {
     const priceToY = (p) => height - ((p - minPrice) / priceRange) * height;
     const subPixelOffset = (currentCandleTicks / ticksPerCandle) * candleSpacing;
 
-    // 2. Draw each Japanese candlestick
     for (let i = 0; i < candles.length; i++) {
         const c = candles[i];
         const centerX = width - (candles.length - 1 - i) * candleSpacing - subPixelOffset - candleSpacing * 0.5;
@@ -334,7 +359,6 @@ function drawCandlesticks(timestamp) {
         const yOpen = priceToY(c.open);
         const yClose = priceToY(c.close);
 
-        // Upper and lower wick
         ctx.beginPath();
         ctx.strokeStyle = wickColor;
         ctx.lineWidth = 1.4;
@@ -342,7 +366,6 @@ function drawCandlesticks(timestamp) {
         ctx.lineTo(centerX, yLow);
         ctx.stroke();
 
-        // Candlestick body
         const bodyTop = Math.min(yOpen, yClose);
         const bodyHeight = Math.max(2.5, Math.abs(yClose - yOpen));
 
