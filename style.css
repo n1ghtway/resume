@@ -30,3 +30,9 @@ body {
 .chevron-icon.rotated {
     transform: rotate(180deg);
 }
+/* Animation d'apparition des pop-ups */
+.cv-popup-item.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}

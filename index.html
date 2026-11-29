@@ -195,5 +195,61 @@
 
     <script src="data_bilingual.js"></script>
     <script src="script.js"></script>
+   <!-- CONTENEUR DES FENÊTRES POP-UP -->
+<div id="popups-container" class="fixed z-50 pointer-events-none flex flex-col gap-3 
+     bottom-4 left-4 right-4 mx-auto max-w-sm 
+     md:bottom-6 md:left-6 md:right-auto md:mx-0 md:max-w-xs">
+
+    <!-- 1. POP-UP D'ASTUCE (Existante) -->
+    <div id="cv-popup" class="cv-popup-item transition-all duration-500 opacity-0 translate-y-4 pointer-events-none">
+        <div class="cv-card rounded-2xl bg-white/90 dark:bg-navy-900/90 border border-emerald-500/30 p-4 shadow-xl backdrop-blur-md flex items-start gap-3">
+            <div class="p-2 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0">
+                <i class="ph ph-hand-waving text-xl"></i>
+            </div>
+            <div class="space-y-1 flex-1">
+                <div class="flex items-center justify-between">
+                    <h4 id="popup-tip-title" class="text-xs font-mono font-bold text-slate-900 dark:text-white uppercase tracking-wider">Astuce CV</h4>
+                    <button onclick="closePopup('cv-popup')" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer">
+                        <i class="ph ph-x text-sm"></i>
+                    </button>
+                </div>
+                <p id="popup-text" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    Cliquez sur les sections pour découvrir mes expériences détaillées ou changez de langue en haut !
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. NOUVELLE POP-UP : TÉLÉCHARGEMENT DU CV -->
+    <div id="download-popup" class="cv-popup-item transition-all duration-500 opacity-0 translate-y-4 pointer-events-none delay-200">
+        <div class="cv-card rounded-2xl bg-white/90 dark:bg-navy-900/90 border border-emerald-500/30 p-4 shadow-xl backdrop-blur-md flex items-start gap-3">
+            <div class="p-2 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0">
+                <i class="ph ph-file-pdf text-xl"></i>
+            </div>
+            <div class="space-y-2 flex-1">
+                <div class="flex items-center justify-between">
+                    <h4 id="popup-dl-title" class="text-xs font-mono font-bold text-slate-900 dark:text-white uppercase tracking-wider">Télécharger mon CV</h4>
+                    <button onclick="closePopup('download-popup')" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer">
+                        <i class="ph ph-x text-sm"></i>
+                    </button>
+                </div>
+                <p id="popup-dl-subtitle" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    Choisissez votre format :
+                </p>
+                <div class="flex items-center gap-2 pt-1">
+                    <!-- Bouton FR -->
+                    <a id="popup-btn-fr" href="#" download class="flex-1 inline-flex items-center justify-center space-x-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs transition shadow-sm">
+                        <span id="popup-text-fr">CV (FR)</span>
+                    </a>
+                    <!-- Bouton EN -->
+                    <a id="popup-btn-en" href="#" download class="flex-1 inline-flex items-center justify-center space-x-1 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white font-medium text-xs transition shadow-sm">
+                        <span id="popup-text-en">CV (EN)</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
 </body>
 </html>

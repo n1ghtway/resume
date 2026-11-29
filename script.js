@@ -1,9 +1,8 @@
 // --- 0. LANGUAGE SETUP & RENDER DATA ---
 let currentLanguage = 'en';
-let allExpanded = false; // Déclarée ici pour éviter l'erreur
+let allExpanded = false;
 
 function renderResume(language = currentLanguage) {
-   
     const languageData = CV_DATA[language];
 
     const {
@@ -162,12 +161,38 @@ function renderResume(language = currentLanguage) {
     document.getElementById('project-description').textContent = footer.projectDescription;
     document.getElementById('project-link').href = footer.projectUrl;
     document.getElementById('project-btn-text').textContent = footer.projectButtonText;
+
+    // Pop-ups translation (avec sécurités anti-null)
+    if (ui.popups) {
+        const setIfExists = (id, text) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = text;
+        };
+
+        setIfExists('popup-tip-title', ui.popups.tipTitle);
+        setIfExists('popup-text', ui.popups.tipText);
+        setIfExists('popup-dl-title', ui.popups.dlTitle);
+        setIfExists('popup-dl-subtitle', ui.popups.dlSubtitle);
+        setIfExists('popup-text-fr', ui.popups.btnFr);
+        setIfExists('popup-text-en', ui.popups.btnEn);
+
+        const popupBtnFr = document.getElementById('popup-btn-fr');
+        if (popupBtnFr) {
+            popupBtnFr.href = footer.pdfPathFR;
+            popupBtnFr.setAttribute('download', footer.pdfDownloadNameFR);
+        }
+
+        const popupBtnEn = document.getElementById('popup-btn-en');
+        if (popupBtnEn) {
+            popupBtnEn.href = footer.pdfPathEN;
+            popupBtnEn.setAttribute('download', footer.pdfDownloadNameEN);
+        }
+    }
 }
 
 renderResume();
 
 // --- 1. INTERACTIVE DRAWERS (ACCORDIONS) ---
-
 function toggleDrawer(id) {
     const drawer = document.getElementById(`drawer-${id}`);
     const icon = document.getElementById(`icon-${id}`);
@@ -291,12 +316,9 @@ function updateMarket() {
 
 function toggleLanguage() {
     currentLanguage = currentLanguage === 'en' ? 'fr' : 'en';
-
     document.documentElement.lang = currentLanguage;
-
     document.getElementById('language-btn').textContent =
         currentLanguage === 'en' ? 'FR' : 'EN';
-
     renderResume(currentLanguage);
 }
 
@@ -385,3 +407,20 @@ function drawCandlesticks(timestamp) {
 window.onload = function() {
     requestAnimationFrame(drawCandlesticks);
 };
+
+// --- 4. GESTION DES POP-UPS ---
+setTimeout(() => {
+    const popup1 = document.getElementById('cv-popup');
+    const popup2 = document.getElementById('download-popup');
+    if (popup1) popup1.classList.add('show');
+    setTimeout(() => {
+        if (popup2) popup2.classList.add('show');
+    }, 1500);
+}, 4000);
+
+function closePopup(id) {
+    const popup = document.getElementById(id);
+    if (popup) {
+        popup.classList.remove('show');
+    }
+}

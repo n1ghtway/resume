@@ -137,7 +137,15 @@ const CV_DATA = {
       "skillsTitle": "Technical Skills & Languages",
       "clickHint": "Click on each section to reveal details and key achievements",
       "expandBtn": "Expand all",
-      "collapseBtn": "Collapse all"
+      "collapseBtn": "Collapse all",
+      "popups": {
+        "tipTitle": "Resume Tip",
+        "tipText": "Click on each section to reveal detailed experiences, or change the language at the top!",
+        "dlTitle": "Download Resume",
+        "dlSubtitle": "Get a copy of my resume:",
+        "btnFr": "FR",
+        "btnEn": "EN"
+      }
     }
   },
   "fr": {
@@ -278,7 +286,15 @@ const CV_DATA = {
       "skillsTitle": "Compétences techniques & langues",
       "clickHint": "Cliquez sur chaque section pour afficher les détails et réalisations",
       "expandBtn": "Tout développer",
-      "collapseBtn": "Tout réduire"
+      "collapseBtn": "Tout réduire",
+      "popups": {
+        "tipTitle": "Astuce CV",
+        "tipText": "Cliquez sur les sections pour découvrir mes expériences détaillées ou changez de langue en haut !",
+        "dlTitle": "Télécharger mon CV",
+        "dlSubtitle": "Choisissez votre format de CV :",
+        "btnFr": "FR",
+        "btnEn": "EN"
+      }
     }
   }
 };
