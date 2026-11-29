@@ -9,7 +9,7 @@ const CV_DATA = {
       "emailSubject": "Finance Opportunity - Getting in touch",
       "phoneRaw": "+33 7 83 75 46 86",
       "phoneDisplay": "+33 7 83 75 46 86",
-      "location": "International Mobility, Paris, Reims, France"
+      "location": "International Mobility, Paris, IDF, Reims, France"
     },
     "experiences": [
       {
@@ -158,7 +158,7 @@ const CV_DATA = {
       "emailSubject": "Finance Opportunity - Getting in touch",
       "phoneRaw": "+33 7 83 75 46 86",
       "phoneDisplay": "+33 7 83 75 46 86",
-      "location": "Mobilité internationale, Paris, Reims, France"
+      "location": "International Mobility, Paris, IDF, Reims, France"
     },
     "experiences": [
       {
