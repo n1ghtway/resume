@@ -1,15 +1,15 @@
 const CV_DATA = {
   "en": {
     "header": {
-      "statusBadge": "AVAILABLE • CORPORATE FINANCE / M&A / FP&A",
+      "statusBadge": "AVAILABLE • FINANCE INTERNSHIP (APR – JUN 2027)",
       "name": "Nicolas PENOTY",
-      "title": "Seeking for an internship in finance",
-      "summary": "I am a third-year Global BBA student at NEOMA Business School with international experience in South Korea and initial exposure to operational finance and accounting (Sage 1000). Highly detail-oriented and proficient in data analysis tools (Excel, SQL, Python), I am seeking a 2 to 4-month internship, beginning April 14, 2027, where I can effectively contribute to your financial analysis, management, or controlling operations.",
-      "email": "nicolas.penoty.24@neoma-bs.com",
-      "emailSubject": "Finance Opportunity - Getting in touch",
+      "title": "Finance Intern | NEOMA Global BBA (B3) | Financial Analysis, Python & AMF Candidate",
+      "summary": "Third-year Global BBA student at NEOMA Business School with international experience in South Korea and solid hands-on exposure to accounting and financial tools (Sage 1000, Pappers, Excel). Proficient in data analysis (SQL, Python), I am seeking a 3-month finance internship starting in April 2027 to contribute to your financial analysis, controlling, or quantitative operations.",
+      "email": "@neoma-bs.com",
+      "emailSubject": "Finance Internship Opportunity - Nicolas Penoty",
       "phoneRaw": "+33 7 83 75 46 86",
       "phoneDisplay": "+33 7 83 75 46 86",
-      "location": "International Mobility, Paris, IDF, Reims, France"
+      "location": "Greater Paris / Reims, France • Open to International Mobility"
     },
     "experiences": [
       {
@@ -19,10 +19,10 @@ const CV_DATA = {
         "company": "SRD Bijoux — Saint-Maur-des-Fossés, France",
         "period": "May 2025 – July 2025",
         "bullets": [
-          "<strong>Statistical Analysis on Excel:</strong> Processed order books and conducted a statistical study of the customer portfolio to monitor commercial activity.",
-          "<strong>Solvability Analysis:</strong> Verified financial health and creditworthiness of corporate clients via the Pappers platform before validating credit limits.",
-          "<strong>Invoicing & Accounting:</strong> Entered client invoices, tracked daily cash receipts, and performed flow reconciliations using Sage 1000.",
-          "<strong>Debt Collection & Operations:</strong> Prepared client payment reminders, handled credit notes/returns, and checked discrepancies upon goods reception."
+          "<strong>Solvability Analysis & Risk Management:</strong> Assessed financial health and credit limits on Pappers for a portfolio of over 50 corporate accounts, securing order intake and mitigating default risk.",
+          "<strong>Segmentation & Data Analysis (Excel):</strong> Processed order books and performed statistical modeling of the customer portfolio to classify accounts by risk profile (excluding insolvent/high-risk companies and prioritizing healthy accounts for follow-up).",
+          "<strong>Accounting & Cash Flow Monitoring (Sage 1000):</strong> Entered client invoices, tracked daily cash receipts, and executed bank reconciliations of financial flows on Sage 1000.",
+          "<strong>Debt Collection & Operational Control:</strong> Prepared client payment reminders, processed credit notes, and conducted variance analysis between purchase orders and goods receptions."
         ]
       },
       {
@@ -73,15 +73,19 @@ const CV_DATA = {
         "subtitle": "NP Finance Project — n1ghtway.github.io/NP-FinanceProject",
         "tags": [
           {
-            "label": "Fundamental Company Analysis",
+            "label": "Quantitative Portfolio Optimization",
             "style": "emerald"
           },
           {
-            "label": "Equity Portfolio Management",
+            "label": "Sharpe Ratio & Risk Modeling",
             "style": "emerald"
           },
           {
-            "label": "Python Quantitative Analysis",
+            "label": "Python (Pandas, NumPy) & Market APIs",
+            "style": "emerald"
+          },
+          {
+            "label": "SQL Database Structuring",
             "style": "emerald"
           }
         ]
@@ -127,7 +131,7 @@ const CV_DATA = {
       "emailButtonText": "Send me an email",
       "projectBadge": "Go Further • Personal Project",
       "projectTitle": "Explore NP Finance Project",
-      "projectDescription": "Personal initiatives in financial analysis, portfolio management, and Python quantitative development.",
+      "projectDescription": "Quantitative analysis tool built in Python (Pandas, NumPy) and SQL for market data extraction via APIs, risk/return modeling (Sharpe ratio, volatility), and equity portfolio optimization.",
       "projectUrl": "https://n1ghtway.github.io/NP-FinanceProject",
       "projectButtonText": "Visit Project Website"
     },
@@ -150,15 +154,15 @@ const CV_DATA = {
   },
   "fr": {
     "header": {
-      "statusBadge": "DISPONIBLE • FINANCE D'ENTREPRISE / M&A / FP&A",
+      "statusBadge": "DISPONIBLE • STAGE FINANCE (AVRIL – JUIN 2027)",
       "name": "Nicolas PENOTY",
-      "title": "En recherche d'un stage en finance",
-      "summary": "Je suis étudiant en troisième année du Global BBA à NEOMA Business School, doté d'une expérience internationale en Corée du Sud et d'une première exposition à la finance opérationnelle et à la comptabilité (Sage 1000). Rigoureux et maîtrisant les outils d'analyse de données (Excel, SQL, Python), je recherche un stage de 2 à 4 mois débutant le 14 avril 2027, afin de contribuer efficacement à vos opérations d'analyse financière, de gestion ou de contrôle de gestion.",
-      "email": "nicolas.penoty.24@neoma-bs.com",
-      "emailSubject": "Finance Opportunity - Getting in touch",
+      "title": "Recherche Stage Finance (Avril – Juin 2027) | NEOMA Global BBA (B3) | Analyse Financière, Python & Candidat AMF",
+      "summary": "Étudiant en 3e année de Global BBA à NEOMA Business School avec une expérience internationale en Corée du Sud et une première maîtrise des outils comptables et financiers (Sage 1000, Pappers, Excel). Compétent en analyse de données (SQL, Python), je recherche un stage en finance de 3 mois à partir d'avril 2027 pour contribuer à vos missions d'analyse financière, de contrôle de gestion ou d'analyse quantitative.",
+      "email": "@neoma-bs.com",
+      "emailSubject": "Opportunité de stage en finance - Nicolas Penoty",
       "phoneRaw": "+33 7 83 75 46 86",
       "phoneDisplay": "+33 7 83 75 46 86",
-      "location": "International Mobility, Paris, IDF, Reims, France"
+      "location": "Île-de-France / Reims • Mobilité internationale"
     },
     "experiences": [
       {
@@ -168,10 +172,10 @@ const CV_DATA = {
         "company": "SRD Bijoux — Saint-Maur-des-Fossés, France",
         "period": "Mai 2025 – Juill. 2025",
         "bullets": [
-          "<strong>Analyse statistique sur Excel :</strong> Traitement des carnets de commandes et étude statistique du portefeuille clients pour suivre l'activité commerciale.",
-          "<strong>Analyse de solvabilité :</strong> Vérification de la santé financière et de la solvabilité des clients entreprises via la plateforme Pappers avant validation des encours.",
-          "<strong>Facturation et comptabilité :</strong> Saisie des factures clients, suivi des encaissements quotidiens et réalisation des rapprochements de flux sous Sage 1000.",
-          "<strong>Recouvrement et opérations :</strong> Préparation des relances clients, gestion des avoirs/retours et vérification des écarts à la réception des marchandises."
+          "<strong>Analyse de solvabilité & gestion du risque :</strong> Évaluation de la santé financière et des encours clients sur Pappers pour un portefeuille de plus de 50 comptes, sécurisant la prise de commande et limitant le risque d'impayés.",
+          "<strong>Segmentation & analyse de données (Excel) :</strong> Traitement des carnets de commandes et modélisation statistique du portefeuille client afin de classifier les comptes selon leur profil de risque (exclusion des entreprises insolvables / à risque et priorisation des comptes sains à relancer).",
+          "<strong>Comptabilité & suivi de trésorerie (Sage 1000) :</strong> Saisie des factures clients, pilotage quotidien des encaissements et rapprochement bancaire des flux financiers sur Sage 1000.",
+          "<strong>Recouvrement & suivi opérationnel :</strong> Préparation des relances clients, traitement comptable des avoirs et analyse des écarts entre bons de commande et réceptions de marchandises."
         ]
       },
       {
@@ -222,15 +226,19 @@ const CV_DATA = {
         "subtitle": "NP Finance Project — n1ghtway.github.io/NP-FinanceProject",
         "tags": [
           {
-            "label": "Analyse fondamentale d'entreprises",
+            "label": "Optimisation quantitative de portefeuille",
             "style": "emerald"
           },
           {
-            "label": "Gestion de portefeuille actions",
+            "label": "Ratio de Sharpe & Modélisation du risque",
             "style": "emerald"
           },
           {
-            "label": "Analyse quantitative avec Python",
+            "label": "Python (Pandas, NumPy) & APIs de marché",
+            "style": "emerald"
+          },
+          {
+            "label": "Structuration de bases de données SQL",
             "style": "emerald"
           }
         ]
@@ -265,18 +273,18 @@ const CV_DATA = {
     ],
     "footer": {
       "ctaTitle": "Mon profil vous intéresse ?",
-      "ctaSubtitle": "Téléchargez my CV en français ou en anglais, ou contactez-moi directement par e-mail.",
+      "ctaSubtitle": "Téléchargez mon CV en français ou en anglais, ou contactez-moi directement par e-mail.",
       "pdfPathFR": "CV_PENOTY_Nicolas_Stage_Finance_2027_France.pdf",
       "pdfDownloadNameFR": "CV_PENOTY_Nicolas_Stage_Finance_2027_France.pdf",
       "pdfButtonTextFR": "Télécharger mon CV (FR)",
       "pdfPathEN": "CV_PENOTY_Nicolas_Stage_Finance_2027_English.pdf",
       "pdfDownloadNameEN": "Resume_PENOTY_Nicolas_Stage_Finance_2027_English.pdf",
       "pdfButtonTextEN": "Télécharger mon CV (EN)",
-      "emailButtonSubject": "Getting in touch - Finance Profile",
+      "emailButtonSubject": "Prise de contact - Profil Finance",
       "emailButtonText": "M'envoyer un e-mail",
       "projectBadge": "Aller plus loin • Projet personnel",
       "projectTitle": "Découvrir NP Finance Project",
-      "projectDescription": "Projets personnels en analyse financière, gestion de portefeuille et développement quantitatif avec Python.",
+      "projectDescription": "Outil d'analyse quantitative développé en Python (Pandas, NumPy) et SQL pour l'extraction de données de marché via API, la modélisation rendement/risque (ratio de Sharpe, volatilité) et l'optimisation de portefeuilles d'actions.",
       "projectUrl": "https://n1ghtway.github.io/NP-FinanceProject",
       "projectButtonText": "Visiter le site du projet"
     },
