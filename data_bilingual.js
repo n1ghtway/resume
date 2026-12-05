@@ -1,11 +1,11 @@
 const CV_DATA = {
   "en": {
     "header": {
-      "statusBadge": "AVAILABLE • FINANCE INTERNSHIP (APR – JUN 2027)",
+      "statusBadge": "AVAILABLE • FINANCE INTERNSHIP (2–4 MONTHS | APR – AUG 2027)",
       "name": "Nicolas PENOTY",
-      "title": "Finance Intern | NEOMA Global BBA (B3) | Financial Analysis, Python & AMF Candidate",
-      "summary": "Third-year Global BBA student at NEOMA Business School with international experience in South Korea and solid hands-on exposure to accounting and financial tools (Sage 1000, Pappers, Excel). Proficient in data analysis (SQL, Python), I am seeking a 3-month finance internship starting in April 2027 to contribute to your financial analysis, controlling, or quantitative operations.",
-      "email": "@neoma-bs.com",
+      "title": "Finance Intern (2–4 Months | Apr–Aug 2027) | NEOMA Global BBA (B3) | Financial Analysis, Python & AMF Candidate",
+      "summary": "Third-year Global BBA student at NEOMA Business School with international experience in South Korea and solid hands-on exposure to accounting and financial tools (Sage 1000, Pappers, Excel). Proficient in data analysis (SQL, Python), I am seeking a 2 to 4-month finance internship between April and August 2027 to contribute to your financial analysis, controlling, or quantitative operations.",
+      "email": "nicolas.penoty.24@neoma-bs.com",
       "emailSubject": "Finance Internship Opportunity - Nicolas Penoty",
       "phoneRaw": "+33 7 83 75 46 86",
       "phoneDisplay": "+33 7 83 75 46 86",
@@ -285,7 +285,7 @@ const CV_DATA = {
       "projectBadge": "Aller plus loin • Projet personnel",
       "projectTitle": "Découvrir NP Finance Project",
       "projectDescription": "Outil d'analyse quantitative développé en Python (Pandas, NumPy) et SQL pour l'extraction de données de marché via API, la modélisation rendement/risque (ratio de Sharpe, volatilité) et l'optimisation de portefeuilles d'actions.",
-      "projectUrl": "https://n1ghtway.github.io/NP-FinanceProject",
+      "projectUrl": "https://n1ghtway.github.io/NP-Finance-Project-/",
       "projectButtonText": "Visiter le site du projet"
     },
     "ui": {
