@@ -70,7 +70,7 @@ const CV_DATA = {
       {
         "id": "skill-1",
         "category": "Financial Projects & Quantitative Analysis",
-        "subtitle": "NP Finance Project — n1ghtway.github.io/NP-FinanceProject",
+        "subtitle": "NP Finance Project — n1ghtway.github.io/NP-FinanceProject-/",
         "tags": [
           {
             "label": "Quantitative Portfolio Optimization",
@@ -132,7 +132,7 @@ const CV_DATA = {
       "projectBadge": "Go Further • Personal Project",
       "projectTitle": "Explore NP Finance Project",
       "projectDescription": "Quantitative analysis tool built in Python (Pandas, NumPy) and SQL for market data extraction via APIs, risk/return modeling (Sharpe ratio, volatility), and equity portfolio optimization.",
-      "projectUrl": "https://n1ghtway.github.io/NP-FinanceProject",
+      "projectUrl": "https://n1ghtway.github.io/NP-Finance-Project-/",
       "projectButtonText": "Visit Project Website"
     },
     "ui": {
@@ -285,7 +285,7 @@ const CV_DATA = {
       "projectBadge": "Aller plus loin • Projet personnel",
       "projectTitle": "Découvrir NP Finance Project",
       "projectDescription": "Outil d'analyse quantitative développé en Python (Pandas, NumPy) et SQL pour l'extraction de données de marché via API, la modélisation rendement/risque (ratio de Sharpe, volatilité) et l'optimisation de portefeuilles d'actions.",
-      "projectUrl": "https://n1ghtway.github.io/NP-FinanceProject",
+      "projectUrl": "https://n1ghtway.github.io/NP-Finance-Project-/",
       "projectButtonText": "Visiter le site du projet"
     },
     "ui": {
