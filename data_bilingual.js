@@ -9,7 +9,7 @@ const CV_DATA = {
       "emailSubject": "Finance Internship Opportunity - Nicolas Penoty",
       "phoneRaw": "+33 7 83 75 46 86",
       "phoneDisplay": "+33 7 83 75 46 86",
-      "location": "Greater Paris / Reims, France • Open to International Mobility"
+      "location": "Greater Paris / Reims, France • International Mobility"
     },
     "experiences": [
       {
