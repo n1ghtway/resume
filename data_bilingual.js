@@ -11,7 +11,7 @@ const CV_DATA = {
       "phoneDisplay": "+33 7 83 75 46 86",
       "location": "Greater Paris / Reims, France • Open to International Mobility"
     },
-    "experiences": [
+   "experiences": [
       {
         "id": "exp-1",
         "role": "Administrative & Financial Assistant (3-month Internship)",
@@ -154,7 +154,7 @@ const CV_DATA = {
   },
   "fr": {
     "header": {
-      "statusBadge": "DISPONIBLE • STAGE FINANCE (2 À 4 MOIS | AVRIL – AOÛT 2027)",,
+      "statusBadge": "DISPONIBLE • STAGE FINANCE (2 À 4 MOIS | AVRIL – AOÛT 2027)",
       "name": "Nicolas PENOTY",
       "title": "Recherche Stage Finance (2–4 mois | Avril – Août 2027) | NEOMA Global BBA (B3) | Analyse Financière, Python & Candidat AMF",
       "summary": "Étudiant en 3e année de Global BBA à NEOMA Business School avec une expérience internationale en Corée du Sud et une première maîtrise des outils comptables et financiers (Sage 1000, Pappers, Excel). Compétent en analyse de données (SQL, Python), je recherche un stage en finance de 2 à 4 mois entre avril et août 2027 pour contribuer à vos missions d'analyse financière, de contrôle de gestion ou d'analyse quantitative.",
@@ -303,6 +303,9 @@ const CV_DATA = {
         "btnFr": "FR",
         "btnEn": "EN"
       }
+    }
+  }
+};
     }
   }
 };
