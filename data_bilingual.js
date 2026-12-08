@@ -1,17 +1,17 @@
 const CV_DATA = {
   "en": {
     "header": {
-      "statusBadge": "AVAILABLE • FINANCE INTERNSHIP (2–4 MONTHS | APR – AUG 2027)",
+      "statusBadge": "AVAILABLE • FINANCE INTERNSHIP (APR – JUN 2027)",
       "name": "Nicolas PENOTY",
-      "title": "Finance Intern (2–4 Months | Apr–Aug 2027) | NEOMA Global BBA (B3) | Financial Analysis, Python & AMF Candidate",
-      "summary": "Third-year Global BBA student at NEOMA Business School with international experience in South Korea and solid hands-on exposure to accounting and financial tools (Sage 1000, Pappers, Excel). Proficient in data analysis (SQL, Python), I am seeking a 2 to 4-month finance internship between April and August 2027 to contribute to your financial analysis, controlling, or quantitative operations.",
-      "email": "nicolas.penoty.24@neoma-bs.com",
+      "title": "Finance Intern | NEOMA Global BBA (B3) | Financial Analysis, Python & AMF Candidate",
+      "summary": "Third-year Global BBA student at NEOMA Business School with international experience in South Korea and solid hands-on exposure to accounting and financial tools (Sage 1000, Pappers, Excel). Proficient in data analysis (SQL, Python), I am seeking a 3-month finance internship starting in April 2027 to contribute to your financial analysis, controlling, or quantitative operations.",
+      "email": "@neoma-bs.com",
       "emailSubject": "Finance Internship Opportunity - Nicolas Penoty",
       "phoneRaw": "+33 7 83 75 46 86",
       "phoneDisplay": "+33 7 83 75 46 86",
       "location": "Greater Paris / Reims, France • Open to International Mobility"
     },
-   "experiences": [
+    "experiences": [
       {
         "id": "exp-1",
         "role": "Administrative & Financial Assistant (3-month Internship)",
@@ -154,11 +154,11 @@ const CV_DATA = {
   },
   "fr": {
     "header": {
-      "statusBadge": "DISPONIBLE • STAGE FINANCE (2 À 4 MOIS | AVRIL – AOÛT 2027)",
+      "statusBadge": "DISPONIBLE • STAGE FINANCE (AVRIL – JUIN 2027)",
       "name": "Nicolas PENOTY",
-      "title": "Recherche Stage Finance (2–4 mois | Avril – Août 2027) | NEOMA Global BBA (B3) | Analyse Financière, Python & Candidat AMF",
-      "summary": "Étudiant en 3e année de Global BBA à NEOMA Business School avec une expérience internationale en Corée du Sud et une première maîtrise des outils comptables et financiers (Sage 1000, Pappers, Excel). Compétent en analyse de données (SQL, Python), je recherche un stage en finance de 2 à 4 mois entre avril et août 2027 pour contribuer à vos missions d'analyse financière, de contrôle de gestion ou d'analyse quantitative.",
-      "email": "nicolas.penoty.24@neoma-bs.com",
+      "title": "Recherche Stage Finance (Avril – Juin 2027) | NEOMA Global BBA (B3) | Analyse Financière, Python & Candidat AMF",
+      "summary": "Étudiant en 3e année de Global BBA à NEOMA Business School avec une expérience internationale en Corée du Sud et une première maîtrise des outils comptables et financiers (Sage 1000, Pappers, Excel). Compétent en analyse de données (SQL, Python), je recherche un stage en finance de 3 mois à partir d'avril 2027 pour contribuer à vos missions d'analyse financière, de contrôle de gestion ou d'analyse quantitative.",
+      "email": "@neoma-bs.com",
       "emailSubject": "Opportunité de stage en finance - Nicolas Penoty",
       "phoneRaw": "+33 7 83 75 46 86",
       "phoneDisplay": "+33 7 83 75 46 86",
@@ -285,7 +285,7 @@ const CV_DATA = {
       "projectBadge": "Aller plus loin • Projet personnel",
       "projectTitle": "Découvrir NP Finance Project",
       "projectDescription": "Outil d'analyse quantitative développé en Python (Pandas, NumPy) et SQL pour l'extraction de données de marché via API, la modélisation rendement/risque (ratio de Sharpe, volatilité) et l'optimisation de portefeuilles d'actions.",
-      "projectUrl": "https://n1ghtway.github.io/NP-Finance-Project-/",
+      "projectUrl": "https://n1ghtway.github.io/NP-FinanceProject",
       "projectButtonText": "Visiter le site du projet"
     },
     "ui": {
@@ -303,9 +303,6 @@ const CV_DATA = {
         "btnFr": "FR",
         "btnEn": "EN"
       }
-    }
-  }
-};
     }
   }
 };
